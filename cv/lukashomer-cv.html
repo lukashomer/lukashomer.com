@@ -1,0 +1,471 @@
+<!doctype html>
+<!--
+  Lukáš Homér — CV. Shares the look of the redesigned site (/redesign):
+  Hanken Grotesk, soft gray chips, one blue accent (#2962d9).
+  Rendered to A4 PDF → public/lukashomercv.pdf (2 pages).
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Lukáš Homér — CV</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            :root {
+                --ink: #171717;
+                --soft: rgba(23, 23, 23, 0.66);
+                --faint: rgba(23, 23, 23, 0.6);
+                --line: rgba(0, 0, 0, 0.08);
+                --chip: rgba(0, 0, 0, 0.055);
+                --blue: #2962d9;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                font-family: "Hanken Grotesk", -apple-system, sans-serif;
+                color: var(--ink);
+                -webkit-font-smoothing: antialiased;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .page {
+                width: 210mm;
+                height: 297mm;
+                padding: 15mm 15mm 12mm;
+                position: relative;
+                overflow: hidden;
+                page-break-after: always;
+                background: #fff;
+            }
+            .page:last-child {
+                page-break-after: auto;
+            }
+
+            /* Header */
+            .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 8mm;
+            }
+            .name {
+                font-size: 30px;
+                line-height: 1.05;
+                font-weight: 600;
+                letter-spacing: -0.03em;
+            }
+            .title {
+                margin-top: 6px;
+                font-size: 14px;
+                color: var(--soft);
+                font-weight: 500;
+            }
+            .contact {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 5px;
+                max-width: 92mm;
+            }
+            .chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                border-radius: 999px;
+                background: var(--chip);
+                padding: 4px 10px;
+                font-size: 11px;
+                line-height: 1.3;
+                color: var(--ink);
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .chip svg {
+                width: 11px;
+                height: 11px;
+                flex: none;
+                color: var(--soft);
+            }
+
+            /* Intro headline with inline chips — the site's signature */
+            .hello {
+                margin-top: 11mm;
+                font-size: 25px;
+                line-height: 1.62;
+                font-weight: 500;
+                letter-spacing: -0.015em;
+            }
+            .w {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.22em;
+                border-radius: 0.36em;
+                background: var(--chip);
+                padding: 0.08em 0.32em 0.08em 0.12em;
+                line-height: 1.15;
+                vertical-align: middle;
+                transform: translateY(-0.06em);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            }
+            .w i {
+                display: inline-grid;
+                place-items: center;
+                width: 0.92em;
+                height: 0.92em;
+                border-radius: 0.22em;
+                transform: rotate(-6deg);
+                overflow: hidden;
+                color: #fff;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+                border: 1.5px solid #fff;
+            }
+            .w i img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .w i svg {
+                width: 0.5em;
+                height: 0.5em;
+            }
+            .lede {
+                margin-top: 5mm;
+                max-width: 150mm;
+                font-size: 12.5px;
+                line-height: 1.6;
+                color: var(--soft);
+            }
+
+            /* Sections */
+            .section {
+                margin-top: 9mm;
+            }
+            .label {
+                font-size: 11px;
+                font-weight: 600;
+                color: var(--blue);
+                letter-spacing: 0.01em;
+            }
+            .job {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                column-gap: 8mm;
+                padding: 4.2mm 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .job:last-child {
+                border-bottom: 0;
+            }
+            .job h3 {
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+            }
+            .job h3 span {
+                font-weight: 400;
+                color: var(--soft);
+            }
+            .years {
+                font-size: 11.5px;
+                color: var(--faint);
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+                padding-top: 2px;
+            }
+            .job p {
+                grid-column: 1 / -1;
+                margin-top: 1.6mm;
+                font-size: 11.5px;
+                line-height: 1.55;
+                color: var(--soft);
+                max-width: 160mm;
+            }
+            .tools {
+                grid-column: 1 / -1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-top: 2.4mm;
+            }
+            .tools span {
+                border-radius: 999px;
+                background: var(--chip);
+                padding: 2px 8px;
+                font-size: 10.5px;
+                color: var(--soft);
+            }
+
+            /* Selected work */
+            .work {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4mm;
+                margin-top: 4mm;
+            }
+            .card {
+                text-decoration: none;
+                color: inherit;
+            }
+            .card .img {
+                aspect-ratio: 16 / 10;
+                border-radius: 9px;
+                overflow: hidden;
+                background: #ececea;
+                box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+            }
+            .card .img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .card h4 {
+                margin-top: 2.2mm;
+                font-size: 12.5px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+            }
+            .card p {
+                margin-top: 0.6mm;
+                font-size: 11px;
+                line-height: 1.45;
+                color: var(--soft);
+            }
+            .card .url {
+                color: var(--blue);
+            }
+
+            .two {
+                display: grid;
+                grid-template-columns: 1.35fr 1fr;
+                gap: 10mm;
+            }
+            .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-top: 3mm;
+            }
+            .skills span {
+                border-radius: 999px;
+                background: var(--chip);
+                padding: 3px 9px;
+                font-size: 10.5px;
+            }
+            .text {
+                margin-top: 3mm;
+                font-size: 11.5px;
+                line-height: 1.6;
+                color: var(--soft);
+            }
+
+            .foot {
+                position: absolute;
+                left: 15mm;
+                right: 15mm;
+                bottom: 9mm;
+                display: flex;
+                justify-content: space-between;
+                font-size: 10px;
+                color: var(--faint);
+            }
+            a {
+                color: inherit;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- ——— Page 1 ——— -->
+        <section class="page">
+            <div class="top">
+                <div>
+                    <h1 class="name">Lukáš Homér</h1>
+                    <p class="title">Senior Product Designer &amp; Design Engineer</p>
+                </div>
+                <div class="contact">
+                    <a class="chip" href="mailto:luk.homer@gmail.com"
+                        ><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3.5" width="12" height="9" rx="2" /><path d="m2.5 4.5 5.5 4 5.5-4" /></svg>luk.homer@gmail.com</a
+                    >
+                    <span class="chip"
+                        ><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 2.5 4 2.5A1.5 1.5 0 0 0 2.5 4c0 5.2 4.3 9.5 9.5 9.5a1.5 1.5 0 0 0 1.5-1.5v-1.5l-2.6-1-1.3 1.3a7 7 0 0 1-3.4-3.4L7.5 6.1l-1-2.6Z" /></svg>+421 911 330 218</span
+                    >
+                    <a class="chip" href="https://www.linkedin.com/in/lukashomer/"
+                        ><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2.5" y="6" width="2.2" height="7.5" rx=".4" /><circle cx="3.6" cy="3.6" r="1.3" /><path d="M6.6 6h2.1v1.1c.4-.7 1.3-1.3 2.5-1.3 2 0 2.6 1.3 2.6 3.2v4.5h-2.2V9.5c0-1-.3-1.7-1.2-1.7-1 0-1.6.7-1.6 1.8v3.9H6.6Z" /></svg>linkedin.com/in/lukashomer</a
+                    >
+                    <a class="chip" href="https://lukashomer.com"
+                        ><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.8" /><path d="M2.4 8h11.2M8 2.2c1.6 1.6 2.4 3.6 2.4 5.8S9.6 12.2 8 13.8C6.4 12.2 5.6 10.2 5.6 8S6.4 3.8 8 2.2Z" /></svg>lukashomer.com</a
+                    >
+                    <span class="chip"
+                        ><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.8 8 14 8 14Z" /><circle cx="8" cy="6.5" r="1.6" /></svg>Bratislava, Slovakia</span
+                    >
+                </div>
+            </div>
+
+            <p class="hello">
+                Hi, I’m Lukas. I design
+                <span class="w"><i><img src="assets/simplicity.jpg" alt="" /></i>products</span>, then I
+                <span class="w"
+                    ><i style="background: #2962d9"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg></i
+                    >build</span
+                >
+                them with
+                <span class="w"
+                    ><i style="background: #d97757"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20" /><line x1="12" y1="4" x2="12" y2="20" transform="rotate(30 12 12)" /><line x1="12" y1="4" x2="12" y2="20" transform="rotate(60 12 12)" /><line x1="12" y1="4" x2="12" y2="20" transform="rotate(90 12 12)" /><line x1="12" y1="4" x2="12" y2="20" transform="rotate(120 12 12)" /><line x1="12" y1="4" x2="12" y2="20" transform="rotate(150 12 12)" /></svg></i
+                    >Claude Code</span
+                >.
+            </p>
+            <p class="lede">
+                End-to-end product delivery by one person: brand identity, UI/UX and scalable design systems in Figma —
+                plus the production code to ship them. E-commerce themes, landing pages, full websites and apps built
+                daily with AI-assisted development, with strong branding and visual thinking throughout.
+            </p>
+
+            <div class="section">
+                <p class="label">Experience</p>
+
+                <div class="job">
+                    <h3>Senior Product Designer &amp; Design Engineer <span>· Simplicity</span></h3>
+                    <span class="years">2023 — Present</span>
+                    <p>
+                        I own product design end to end and ship it myself: a consumer travel app with trip planning,
+                        hotel booking, eSIM, insurance, itineraries and an in-app AI assistant — plus marketing assets,
+                        e-commerce themes and landing pages, designed in Figma and built into production code.
+                    </p>
+                    <div class="tools"><span>Figma</span><span>React</span><span>TypeScript</span><span>Claude Code</span><span>HTML/CSS/JS</span><span>Photoshop</span><span>Illustrator</span><span>Jira</span></div>
+                </div>
+
+                <div class="job">
+                    <h3>Co-Founder · CEO <span>· RealtyScanner</span></h3>
+                    <span class="years">2023 — 2024</span>
+                    <p>
+                        As a core member of the startup team I led UI/UX and branding for an AI-powered real-estate
+                        platform — from crafting the logo to establishing the full brand identity.
+                    </p>
+                    <div class="tools"><span>Figma</span><span>Photoshop</span><span>Affinity Designer</span><span>Illustrator</span><span>Premiere Pro</span></div>
+                </div>
+
+                <div class="job">
+                    <h3>Co-Founder · CMO <span>· Youdare</span></h3>
+                    <span class="years">2021 — 2023</span>
+                    <p>
+                        Designed the app screens, built several landing pages and led marketing across the CEE region and
+                        the USA for a social platform where users create and crowdfund dares.
+                    </p>
+                    <div class="tools"><span>Figma</span><span>Photoshop</span><span>Affinity Designer</span><span>Illustrator</span><span>Premiere Pro</span></div>
+                </div>
+
+                <div class="job">
+                    <h3>Designer &amp; Marketing Manager <span>· Cafepoint</span></h3>
+                    <span class="years">2020 — 2024</span>
+                    <p>
+                        Product designer and marketing manager for Slovakia’s premier coffee company — store design,
+                        campaigns and brand work; later e-commerce feeds and an AI sales assistant.
+                    </p>
+                    <div class="tools"><span>Figma</span><span>Shoptet</span><span>Photoshop</span><span>Illustrator</span><span>Meta Ads</span></div>
+                </div>
+                <div class="job">
+                    <h3>Graphic &amp; Social Media Manager <span>· Visibility</span></h3>
+                    <span class="years">2018 — 2021</span>
+                    <p>Social media manager for Renault and Dacia — social plans, strategy and content creation.</p>
+                    <div class="tools"><span>Photoshop</span><span>Affinity Designer</span><span>Illustrator</span><span>Adobe XD</span><span>Premiere Pro</span></div>
+                </div>
+
+            </div>
+
+            <div class="foot"><span>Lukáš Homér — lukashomer.com</span><span>1 / 2</span></div>
+        </section>
+
+        <!-- ——— Page 2 ——— -->
+        <section class="page">
+            <div class="section" style="margin-top: 0">
+                <p class="label">Experience, continued</p>
+
+                <div class="job">
+                    <h3>Content Partnerships Manager <span>· Reebok</span></h3>
+                    <span class="years">2017 — 2019</span>
+                    <p>
+                        Built partnerships with influencers and media to boost brand content — negotiated deals,
+                        integrated content into campaigns and analysed performance.
+                    </p>
+                </div>
+
+                <div class="job">
+                    <h3>Marketing &amp; Graphic Manager <span>· The Streets</span></h3>
+                    <span class="years">2015 — 2020</span>
+                    <p>
+                        Over five years responsible for branding, UI/UX for multiple landing pages and the mobile app, and a
+                        wide range of marketing activities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section">
+                <p class="label">Selected recent work</p>
+                <div class="work">
+                    <a class="card" href="https://pathkeeper.run">
+                        <div class="img"><img src="assets/pathkeeper.jpg" alt="" /></div>
+                        <h4>Pathkeeper</h4>
+                        <p>Run tracker and social feed for World of Warcraft — addon, uploader and web. <span class="url">pathkeeper.run</span></p>
+                    </a>
+                    <a class="card" href="https://www.clobee.app">
+                        <div class="img"><img src="assets/clobee.jpg" alt="" /></div>
+                        <h4>Clobee</h4>
+                        <p>Link-in-bio and shoppable storefront for creators. Brand, product and full stack. <span class="url">clobee.app</span></p>
+                    </a>
+                    <a class="card" href="https://cruizeer.com">
+                        <div class="img"><img src="assets/cruizeer.jpg" alt="" /></div>
+                        <h4>Cruizer</h4>
+                        <p>Resell store on Shopify — custom Liquid theme and Shopify apps. <span class="url">cruizeer.com</span></p>
+                    </a>
+                    <div class="card">
+                        <div class="img"><img src="assets/airerg.jpg" alt="" /></div>
+                        <h4>AirErg</h4>
+                        <p>macOS app that turns a smart trainer into an air bike erg. Swift, SwiftUI, Bluetooth.</p>
+                    </div>
+                    <a class="card" href="https://sarabroker.com">
+                        <div class="img"><img src="assets/sara-ai.jpg" alt="" /></div>
+                        <h4>Sara AI</h4>
+                        <p>AI assistant for real-estate brokers — product UI, landing page and Stripe billing. <span class="url">sarabroker.com</span></p>
+                    </a>
+                    <a class="card" href="https://www.cafepoint.sk">
+                        <div class="img"><img src="assets/cafepoint.jpg" alt="" /></div>
+                        <h4>Cafepoint</h4>
+                        <p>Coffee e-commerce — storefront, label illustrations, feeds and an AI sales assistant. <span class="url">cafepoint.sk</span></p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section two">
+                <div>
+                    <p class="label">Skills &amp; setup</p>
+                    <div class="skills">
+                        <span>Figma</span><span>Design systems</span><span>UI/UX</span><span>Brand identity</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Swift</span><span>Supabase</span><span>PostgreSQL</span><span>Shopify</span><span>Shoptet</span><span>Stripe</span><span>Claude Code</span><span>Vercel</span><span>Photoshop</span><span>Illustrator</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="label">Looking for</p>
+                    <p class="text">40 hours of work per week, with flexible working hours.</p>
+                    <p class="label" style="margin-top: 6mm">Expert at</p>
+                    <p class="text">Figma &amp; design systems, Claude Code (AI-assisted development), HTML/CSS/JS, e-commerce themes, Photoshop &amp; Illustrator.</p>
+                </div>
+            </div>
+
+            <div class="foot"><span>This CV shares a design system with the website it lives on.</span><span>2 / 2</span></div>
+        </section>
+    </body>
+</html>
