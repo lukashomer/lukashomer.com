@@ -45,11 +45,35 @@ export interface Project {
 export const projects: Project[] = [
     // ——— WORK ———————————————————————————————————————————————
     {
+        id: "skillui",
+        slug: "skillui",
+        modified: "Nov 30, 2026",
+        section: "work",
+        index: "01",
+        title: "SkillUI",
+        label: "SkillUI — Components, Guides & Claude Skills",
+        description:
+            "My own library of animated React components, guides and Claude skills — card carousel, hold to confirm, slide to pay, a one-time code input, rolling numbers, toast stack and more, each with a live preview. Step-by-step guides and downloadable skills for Claude sit alongside, and every component installs from a shadcn registry.",
+        role: "Design · Front-end · Product",
+        stack: ["Next.js", "React", "Motion", "TypeScript", "shadcn"],
+        images: [
+            { src: "/projects/skillui/01.jpg", alt: "SkillUI — homepage with card stack of components, guides and skills" },
+            { src: "/projects/skillui/02.jpg", alt: "SkillUI — card carousel component page with live preview" },
+            { src: "/projects/skillui/03.jpg", alt: "SkillUI — homepage and component page on mobile" },
+        ],
+        contentReady: true,
+        link: { href: "https://skillui.tech", label: "skillui.tech" },
+        position: { x: 30, y: 30 },
+        rotation: 0,
+        size: "md",
+        aspect: "landscape",
+    },
+    {
         id: "glass-home",
         slug: "glass-home",
         modified: "Nov 29, 2026",
         section: "work",
-        index: "01",
+        index: "02",
         title: "Custom UI for Google TV",
         label: "Custom UI for Google TV — TV Launcher",
         description:
@@ -71,7 +95,7 @@ export const projects: Project[] = [
         slug: "airerg",
         modified: "Nov 29, 2026",
         section: "work",
-        index: "02",
+        index: "03",
         title: "AirErg",
         label: "AirErg — Bike Erg for Mac",
         description:
@@ -93,7 +117,7 @@ export const projects: Project[] = [
         slug: "pathkeeper",
         modified: "Nov 20, 2026",
         section: "work",
-        index: "03",
+        index: "04",
         title: "Pathkeeper",
         label: "Pathkeeper — Run Tracker for WoW",
         description:
@@ -118,7 +142,7 @@ export const projects: Project[] = [
         slug: "clobee",
         modified: "Nov 9, 2026",
         section: "work",
-        index: "04",
+        index: "05",
         title: "Clobee",
         label: "Clobee — Link-in-bio for Creators",
         description:
@@ -143,7 +167,7 @@ export const projects: Project[] = [
         slug: "cruizeer",
         modified: "Sep 23, 2026",
         section: "work",
-        index: "05",
+        index: "06",
         title: "Cruizer",
         label: "Cruizer — Resell Store",
         description:
@@ -166,7 +190,7 @@ export const projects: Project[] = [
         slug: "sara-ai",
         modified: "Jun 18, 2025",
         section: "work",
-        index: "06",
+        index: "07",
         title: "Sara AI",
         label: "Sara AI — Broker Assistant",
         description:
@@ -191,7 +215,7 @@ export const projects: Project[] = [
         slug: "simplicity",
         modified: "May 26, 2025",
         section: "work",
-        index: "07",
+        index: "08",
         title: "Simplicity",
         label: "Simplicity — Travel App",
         description:
@@ -215,7 +239,7 @@ export const projects: Project[] = [
         slug: "youdare",
         modified: "Aug 14, 2023",
         section: "work",
-        index: "08",
+        index: "09",
         title: "Youdare",
         label: "Youdare — Social Dares Platform",
         description:
@@ -239,7 +263,7 @@ export const projects: Project[] = [
         slug: "realtyscanner",
         modified: "Feb 9, 2024",
         section: "work",
-        index: "09",
+        index: "10",
         title: "RealtyScanner",
         label: "RealtyScanner — Real-Estate Search",
         description:
@@ -263,7 +287,7 @@ export const projects: Project[] = [
         slug: "plugdeck",
         modified: "Apr 30, 2025",
         section: "work",
-        index: "10",
+        index: "11",
         title: "Plugdeck",
         label: "Plugdeck — E-commerce Plugins",
         description:
@@ -285,7 +309,7 @@ export const projects: Project[] = [
         slug: "thedogwod",
         modified: "Nov 21, 2024",
         section: "work",
-        index: "11",
+        index: "12",
         title: "Thedogwod",
         label: "Thedogwod — Brand & E-commerce",
         description:
@@ -307,7 +331,7 @@ export const projects: Project[] = [
         slug: "cafepoint",
         modified: "Nov 28, 2026",
         section: "work",
-        index: "12",
+        index: "13",
         title: "Cafepoint",
         label: "Cafepoint — Coffee E-commerce",
         description:
@@ -333,7 +357,7 @@ export const projects: Project[] = [
         id: "cemmac",
         slug: "cemmac",
         section: "work",
-        index: "13",
+        index: "14",
         title: "Cemmac",
         label: "Cemmac — Corporate Website",
         description:
@@ -360,7 +384,7 @@ export const projects: Project[] = [
         slug: "office-management",
         modified: "Jan 15, 2025",
         section: "ideas",
-        index: "14",
+        index: "15",
         title: "Office Management App",
         label: "Office Management App — Tenant Concept",
         description:
