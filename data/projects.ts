@@ -45,11 +45,35 @@ export interface Project {
 export const projects: Project[] = [
     // ——— WORK ———————————————————————————————————————————————
     {
+        id: "realreal",
+        slug: "realreal",
+        modified: "Dec 4, 2026",
+        section: "work",
+        index: "01",
+        title: "RealReal",
+        label: "RealReal — AI & Fake Check for Chats and Photos",
+        description:
+            "A checker that tells you who is really behind a profile on Instagram, OnlyFans or a dating app: the creator herself, a paid chatter, an AI chatbot or a generated model. Paste a chat or drop a photo and it reads the tells — reply speed, sales pushes, memory and repeats, skin, hands and light — then returns a verdict with the reasons and one message to test it. Check packs are sold through Stripe.",
+        role: "Brand · Product design · Full-stack development",
+        stack: ["Next.js", "React", "TypeScript", "Stripe"],
+        images: [
+            { src: "/projects/realreal/01.jpg", alt: "RealReal — homepage with the chat and photo check box" },
+            { src: "/projects/realreal/02.jpg", alt: "RealReal — thermal cards for paid chatter, AI chatbot, AI model and her" },
+            { src: "/projects/realreal/03.jpg", alt: "RealReal — homepage and thermal cards on mobile" },
+        ],
+        contentReady: true,
+        link: { href: "https://www.realreal.app", label: "realreal.app" },
+        position: { x: 50, y: 30 },
+        rotation: 0,
+        size: "md",
+        aspect: "landscape",
+    },
+    {
         id: "skillui",
         slug: "skillui",
         modified: "Nov 30, 2026",
         section: "work",
-        index: "01",
+        index: "02",
         title: "SkillUI",
         label: "SkillUI — Components, Guides & Claude Skills",
         description:
@@ -73,7 +97,7 @@ export const projects: Project[] = [
         slug: "glass-home",
         modified: "Nov 29, 2026",
         section: "work",
-        index: "02",
+        index: "03",
         title: "Custom UI for Google TV",
         label: "Custom UI for Google TV — TV Launcher",
         description:
@@ -95,7 +119,7 @@ export const projects: Project[] = [
         slug: "airerg",
         modified: "Nov 29, 2026",
         section: "work",
-        index: "03",
+        index: "04",
         title: "AirErg",
         label: "AirErg — Bike Erg for Mac",
         description:
@@ -117,7 +141,7 @@ export const projects: Project[] = [
         slug: "pathkeeper",
         modified: "Nov 20, 2026",
         section: "work",
-        index: "04",
+        index: "05",
         title: "Pathkeeper",
         label: "Pathkeeper — Run Tracker for WoW",
         description:
@@ -142,7 +166,7 @@ export const projects: Project[] = [
         slug: "clobee",
         modified: "Nov 9, 2026",
         section: "work",
-        index: "05",
+        index: "06",
         title: "Clobee",
         label: "Clobee — Link-in-bio for Creators",
         description:
@@ -167,7 +191,7 @@ export const projects: Project[] = [
         slug: "cruizeer",
         modified: "Sep 23, 2026",
         section: "work",
-        index: "06",
+        index: "07",
         title: "Cruizer",
         label: "Cruizer — Resell Store",
         description:
@@ -190,7 +214,7 @@ export const projects: Project[] = [
         slug: "sara-ai",
         modified: "Jun 18, 2025",
         section: "work",
-        index: "07",
+        index: "08",
         title: "Sara AI",
         label: "Sara AI — Broker Assistant",
         description:
@@ -215,7 +239,7 @@ export const projects: Project[] = [
         slug: "simplicity",
         modified: "May 26, 2025",
         section: "work",
-        index: "08",
+        index: "09",
         title: "Simplicity",
         label: "Simplicity — Travel App",
         description:
@@ -239,7 +263,7 @@ export const projects: Project[] = [
         slug: "youdare",
         modified: "Aug 14, 2023",
         section: "work",
-        index: "09",
+        index: "10",
         title: "Youdare",
         label: "Youdare — Social Dares Platform",
         description:
@@ -263,7 +287,7 @@ export const projects: Project[] = [
         slug: "realtyscanner",
         modified: "Feb 9, 2024",
         section: "work",
-        index: "10",
+        index: "11",
         title: "RealtyScanner",
         label: "RealtyScanner — Real-Estate Search",
         description:
@@ -287,7 +311,7 @@ export const projects: Project[] = [
         slug: "plugdeck",
         modified: "Apr 30, 2025",
         section: "work",
-        index: "11",
+        index: "12",
         title: "Plugdeck",
         label: "Plugdeck — E-commerce Plugins",
         description:
@@ -309,7 +333,7 @@ export const projects: Project[] = [
         slug: "thedogwod",
         modified: "Nov 21, 2024",
         section: "work",
-        index: "12",
+        index: "13",
         title: "Thedogwod",
         label: "Thedogwod — Brand & E-commerce",
         description:
@@ -331,7 +355,7 @@ export const projects: Project[] = [
         slug: "cafepoint",
         modified: "Nov 28, 2026",
         section: "work",
-        index: "13",
+        index: "14",
         title: "Cafepoint",
         label: "Cafepoint — Coffee E-commerce",
         description:
@@ -357,7 +381,7 @@ export const projects: Project[] = [
         id: "cemmac",
         slug: "cemmac",
         section: "work",
-        index: "14",
+        index: "15",
         title: "Cemmac",
         label: "Cemmac — Corporate Website",
         description:
@@ -384,7 +408,7 @@ export const projects: Project[] = [
         slug: "office-management",
         modified: "Jan 15, 2025",
         section: "ideas",
-        index: "15",
+        index: "16",
         title: "Office Management App",
         label: "Office Management App — Tenant Concept",
         description:
