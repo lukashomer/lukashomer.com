@@ -1,21 +1,6 @@
-import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
-import { RedesignPage } from "@/components/redesign/redesign-page";
+import { redirect } from "next/navigation";
 
-const grotesk = Hanken_Grotesk({
-    subsets: ["latin", "latin-ext"],
-    weight: ["400", "500", "600", "700"],
-});
-
-export const metadata: Metadata = {
-    title: "Lukas — Redesign preview",
-    robots: { index: false, follow: false },
-};
-
+// The redesign is the home page now — keep old /redesign links working.
 export default function Page() {
-    return (
-        <div className={grotesk.className}>
-            <RedesignPage />
-        </div>
-    );
+    redirect("/");
 }
