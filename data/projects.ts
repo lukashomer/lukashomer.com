@@ -45,6 +45,29 @@ export interface Project {
 export const projects: Project[] = [
     // ——— WORK ———————————————————————————————————————————————
     {
+        id: "paceful",
+        slug: "paceful",
+        modified: "Dec 5, 2026",
+        section: "work",
+        index: "00",
+        title: "Paceful",
+        label: "Paceful — AI Endurance Training & Coaching",
+        description:
+            "A native iPhone and Apple Watch training app I designed and built for endurance and hybrid athletes: plan workouts, track activity and training volume, generate structured sessions with an AI coach, and review completed sessions against the plan. I also built a shared white-label training prototype with separate Paceful Train and VTA Train identities for Varga Triathlon Academy, supporting academy programs and personal coaching. Screens show development builds with demonstration data.",
+        role: "Brand · Product design · iOS & watchOS development · AI engineering",
+        stack: ["Swift", "SwiftUI", "HealthKit", "watchOS", "Supabase", "OpenAI"],
+        images: [
+            { src: "/projects/paceful/01.jpg", alt: "Paceful — welcome screen, training dashboard and weekly plan" },
+            { src: "/projects/paceful/02.jpg", alt: "Paceful — AI coach, workout suggestions and HYROX circuit builder" },
+            { src: "/projects/paceful/03.jpg", alt: "VTA Train and Paceful Train — branded prototype onboarding and training calendars" },
+        ],
+        contentReady: true,
+        position: { x: 50, y: 15 },
+        rotation: 0,
+        size: "md",
+        aspect: "landscape",
+    },
+    {
         id: "realreal",
         slug: "realreal",
         modified: "Dec 4, 2026",
